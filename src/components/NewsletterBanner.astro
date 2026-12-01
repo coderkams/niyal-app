@@ -1,0 +1,136 @@
+---
+---
+
+<section class="newsletter-band" id="community">
+  <div class="container newsletter-inner">
+    <h2 class="newsletter-heading">
+      JOIN THE NIYAL COLLECTIVE FOR MONTHLY OFFERS
+    </h2>
+    <p class="newsletter-sub">Receive private access to seasonal releases &amp; member perks</p>
+
+    <form class="newsletter-form" id="newsletter-form" novalidate>
+      <label for="newsletter-email" class="sr-only">Email address</label>
+      <input
+        id="newsletter-email"
+        type="email"
+        name="email"
+        placeholder="yourname@domain.com"
+        required
+        autocomplete="email"
+      />
+      <button type="submit" class="newsletter-submit">SUBSCRIBE</button>
+    </form>
+
+    <p class="newsletter-feedback" id="newsletter-feedback" aria-live="polite"></p>
+    <p class="newsletter-contact">
+      Need direct sizing or order help? Call or WhatsApp
+      <a href="https://wa.me/2348146704074" target="_blank" rel="noopener noreferrer">08146704074</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  .newsletter-band {
+    background: #b35a08;
+    color: #ffffff;
+    padding: 46px 0 42px;
+    text-align: center;
+  }
+
+  .newsletter-inner {
+    max-width: 680px;
+  }
+
+  .newsletter-heading {
+    font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .newsletter-sub {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #2f1702;
+    margin-bottom: 20px;
+  }
+
+  .newsletter-form {
+    display: flex;
+    align-items: center;
+    background: #ffffff;
+    border-radius: 3px;
+    padding: 5px 6px 5px 16px;
+    max-width: 520px;
+    margin: 0 auto;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+  }
+
+  .newsletter-form input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #222222;
+    font-size: 0.96rem;
+    padding: 9px 10px 9px 0;
+    min-width: 0;
+  }
+
+  .newsletter-form input::placeholder {
+    color: #a3a3a3;
+  }
+
+  .newsletter-submit {
+    background: #b35a08;
+    color: #ffffff;
+    border: none;
+    border-radius: 3px;
+    padding: 11px 22px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.18s ease;
+  }
+
+  .newsletter-submit:hover {
+    background: #964904;
+  }
+
+  .newsletter-feedback {
+    min-height: 20px;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #fff6ea;
+  }
+
+  .newsletter-contact {
+    margin-top: 6px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #fff3e2;
+  }
+
+  .newsletter-contact a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    color: #ffffff;
+    font-weight: 800;
+  }
+</style>

@@ -1,0 +1,357 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import HeroSection from '../components/HeroSection.astro';
+import FeaturedShowcase from '../components/FeaturedShowcase.astro';
+import TestimonialsSection from '../components/TestimonialsSection.astro';
+import NewsletterBanner from '../components/NewsletterBanner.astro';
+import Footer from '../components/Footer.astro';
+import CartDrawer from '../components/CartDrawer.astro';
+import { featuredShoes, WHATSAPP_NUMBER } from '../data/catalog';
+---
+
+<BaseLayout>
+  <Navbar />
+  <main>
+    <HeroSection />
+    <FeaturedShowcase />
+    <TestimonialsSection />
+    <NewsletterBanner />
+  </main>
+  <Footer />
+  <CartDrawer />
+
+  <script define:vars={{ shoesData: featuredShoes, whatsappNumber: WHATSAPP_NUMBER }}>
+    document.addEventListener('DOMContentLoaded', () => {
+      const formatNaira = (amount) => `₦${Number(amount).toLocaleString('en-NG')}`;
+
+      // Toast helper
+      const toastEl = document.getElementById('niyal-toast');
+      let toastTimer = null;
+      const showToast = (msg) => {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('is-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('is-visible');
+        }, 2800);
+      };
+
+      // Mobile navigation toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      mobileBtn?.addEventListener('click', () => {
+        if (!mobileNav) return;
+        const isHidden = mobileNav.hasAttribute('hidden');
+        if (isHidden) {
+          mobileNav.removeAttribute('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+        } else {
+          mobileNav.setAttribute('hidden', '');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.getElementById('open-login-hint')?.addEventListener('click', () => {
+        showToast('Member portal access is reserved for registered Niyal patrons.');
+      });
+
+      // Sliding Carousel + Spotlight
+      let activeIndex = 0;
+      const track = document.getElementById('carousel-track');
+      const cards = Array.from(document.querySelectorAll('.carousel-card'));
+      const slideDots = Array.from(document.querySelectorAll('[data-slide-dot]'));
+      const spotlightImg = document.getElementById('spotlight-image');
+      const spotlightName = document.getElementById('spotlight-name');
+      const spotlightSubtitle = document.getElementById('spotlight-subtitle');
+      const spotlightDesc = document.getElementById('spotlight-desc');
+      const spotlightOldPrice = document.getElementById('spotlight-old-price');
+      const spotlightPrice = document.getElementById('spotlight-price');
+      const spotlightDiscount = document.getElementById('spotlight-discount');
+      const spotlightBuyBtn = document.getElementById('spotlight-buy-btn');
+      const spotlightWhatsappBtn = document.getElementById('spotlight-whatsapp-btn');
+      const categoryFilter = document.getElementById('category-filter');
+
+      const getVisibleCount = () => {
+        if (window.innerWidth <= 560) return 1;
+        if (window.innerWidth <= 900) return 2;
+        return 3;
+      };
+
+      const updateTrackOffset = () => {
+        if (!track || cards.length === 0) return;
+        const visibleCount = getVisibleCount();
+        const maxStart = Math.max(0, cards.length - visibleCount);
+        const targetStart = Math.max(
+          0,
+          Math.min(maxStart, activeIndex - Math.floor(visibleCount / 2))
+        );
+        const firstCard = cards[0];
+        const trackStyles = window.getComputedStyle(track);
+        const gap = parseFloat(trackStyles.columnGap || trackStyles.gap || '24') || 24;
+        const stepPx = firstCard.getBoundingClientRect().width + gap;
+        track.style.transform = `translate3d(-${targetStart * stepPx}px, 0, 0)`;
+      };
+
+      const selectShoe = (index) => {
+        const len = shoesData.length;
+        activeIndex = ((index % len) + len) % len;
+        const shoe = shoesData[activeIndex];
+
+        cards.forEach((card, i) => {
+          const isActive = i === activeIndex;
+          card.classList.toggle('is-active', isActive);
+          card.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+
+        slideDots.forEach((dot, i) => {
+          const isActive = i === activeIndex;
+          dot.classList.toggle('is-active', isActive);
+          dot.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+
+        updateTrackOffset();
+
+        if (spotlightImg && shoe) {
+          spotlightImg.classList.add('is-swapping');
+          setTimeout(() => {
+            spotlightImg.src = shoe.cutoutImage || shoe.image;
+            spotlightImg.alt = `${shoe.name} spotlight`;
+            spotlightImg.classList.remove('is-swapping');
+          }, 130);
+        }
+
+        if (spotlightName) spotlightName.textContent = shoe.name;
+        if (spotlightSubtitle) spotlightSubtitle.textContent = shoe.subtitle;
+        if (spotlightDesc) spotlightDesc.textContent = shoe.description;
+        if (spotlightOldPrice) spotlightOldPrice.textContent = formatNaira(shoe.originalPrice);
+        if (spotlightPrice) spotlightPrice.textContent = formatNaira(shoe.price);
+        if (spotlightDiscount) {
+          spotlightDiscount.textContent = shoe.discountBadge;
+          spotlightDiscount.classList.remove('is-popping');
+          void spotlightDiscount.offsetWidth;
+          spotlightDiscount.classList.add('is-popping');
+        }
+        if (spotlightBuyBtn) spotlightBuyBtn.dataset.shoeId = shoe.id;
+        if (spotlightWhatsappBtn && shoe) {
+          const msg = `Hello Niyal Footwear, I would like to order ${shoe.name} (${shoe.subtitle}) listed at ${formatNaira(shoe.price)}.`;
+          spotlightWhatsappBtn.href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+        }
+      };
+
+      slideDots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => selectShoe(idx));
+      });
+
+      window.addEventListener('resize', updateTrackOffset);
+      updateTrackOffset();
+
+      cards.forEach((card, idx) => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.quick-add-btn') || e.target.closest('.card-wa-btn')) return;
+          selectShoe(idx);
+        });
+        card.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectShoe(idx);
+          }
+        });
+      });
+
+      document.getElementById('carousel-prev')?.addEventListener('click', () => {
+        selectShoe(activeIndex - 1);
+      });
+
+      document.getElementById('carousel-next')?.addEventListener('click', () => {
+        selectShoe(activeIndex + 1);
+      });
+
+      categoryFilter?.addEventListener('change', (e) => {
+        const val = e.target.value;
+        let firstMatch = -1;
+        cards.forEach((card, idx) => {
+          const cat = card.getAttribute('data-category');
+          const matches = val === 'all' || cat === val;
+          card.classList.toggle('is-dimmed', !matches);
+          if (matches && firstMatch === -1) firstMatch = idx;
+        });
+        if (firstMatch !== -1 && val !== 'all') {
+          selectShoe(firstMatch);
+        }
+      });
+
+      // Cart state & drawer
+      const cart = new Map();
+      const cartTrigger = document.getElementById('cart-trigger');
+      const cartDrawer = document.getElementById('cart-drawer');
+      const cartBackdrop = document.getElementById('cart-backdrop');
+      const cartClose = document.getElementById('cart-close');
+      const cartBadge = document.getElementById('cart-badge');
+      const cartItemsContainer = document.getElementById('cart-items-container');
+      const cartSubtotal = document.getElementById('cart-subtotal');
+
+      const openDrawer = () => {
+        cartDrawer?.classList.add('is-open');
+        cartDrawer?.setAttribute('aria-hidden', 'false');
+        cartBackdrop?.removeAttribute('hidden');
+      };
+
+      const closeDrawer = () => {
+        cartDrawer?.classList.remove('is-open');
+        cartDrawer?.setAttribute('aria-hidden', 'true');
+        cartBackdrop?.setAttribute('hidden', '');
+      };
+
+      const renderCart = () => {
+        let totalCount = 0;
+        let subtotal = 0;
+        cart.forEach((entry) => {
+          totalCount += entry.qty;
+          subtotal += entry.qty * entry.shoe.price;
+        });
+
+        if (cartBadge) cartBadge.textContent = String(totalCount);
+        if (cartSubtotal) cartSubtotal.textContent = formatNaira(subtotal);
+        if (!cartItemsContainer) return;
+
+        if (totalCount === 0) {
+          cartItemsContainer.innerHTML =
+            '<p class="cart-empty">Your bag is currently empty. Select a pair from Curated Picks to begin.</p>';
+          return;
+        }
+
+        cartItemsContainer.innerHTML = '';
+        cart.forEach(({ shoe, qty }) => {
+          const row = document.createElement('div');
+          row.className = 'cart-item';
+          row.innerHTML = `
+            <img src="${shoe.cutoutImage || shoe.image}" alt="${shoe.name}" class="cart-item-img" />
+            <div>
+              <div class="cart-item-title">${shoe.name}</div>
+              <div class="cart-item-meta">${formatNaira(shoe.price)}</div>
+            </div>
+            <div class="cart-item-controls">
+              <button type="button" class="qty-btn" data-qty-dec="${shoe.id}" aria-label="Decrease quantity">-</button>
+              <span>${qty}</span>
+              <button type="button" class="qty-btn" data-qty-inc="${shoe.id}" aria-label="Increase quantity">+</button>
+            </div>
+          `;
+          cartItemsContainer.appendChild(row);
+        });
+      };
+
+      const addToCart = (shoeId, openAfter = false) => {
+        const shoe = shoesData.find((s) => s.id === shoeId);
+        if (!shoe) return;
+        const existing = cart.get(shoeId);
+        cart.set(shoeId, { shoe, qty: existing ? existing.qty + 1 : 1 });
+        renderCart();
+        showToast(`${shoe.name} added to your Niyal bag.`);
+        if (openAfter) openDrawer();
+      };
+
+      document.querySelectorAll('.quick-add-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.getAttribute('data-add-id');
+          if (id) addToCart(id, false);
+        });
+      });
+
+      spotlightBuyBtn?.addEventListener('click', () => {
+        const id = spotlightBuyBtn.dataset.shoeId;
+        if (id) addToCart(id, true);
+      });
+
+      cartItemsContainer?.addEventListener('click', (e) => {
+        const decId = e.target.getAttribute?.('data-qty-dec');
+        const incId = e.target.getAttribute?.('data-qty-inc');
+        if (decId && cart.has(decId)) {
+          const entry = cart.get(decId);
+          if (entry.qty <= 1) cart.delete(decId);
+          else entry.qty -= 1;
+          renderCart();
+        } else if (incId && cart.has(incId)) {
+          const entry = cart.get(incId);
+          entry.qty += 1;
+          renderCart();
+        }
+      });
+
+      cartTrigger?.addEventListener('click', openDrawer);
+      cartClose?.addEventListener('click', closeDrawer);
+      cartBackdrop?.addEventListener('click', closeDrawer);
+
+      document.getElementById('checkout-btn')?.addEventListener('click', () => {
+        if (cart.size === 0) {
+          showToast('Add at least one pair to your bag before ordering on WhatsApp.');
+          return;
+        }
+        const lines = ['Hello Niyal Footwear, I would like to order:'];
+        let total = 0;
+        cart.forEach(({ shoe, qty }) => {
+          const lineTotal = shoe.price * qty;
+          total += lineTotal;
+          lines.push(`- ${qty}x ${shoe.name} (${shoe.subtitle}) — ${formatNaira(lineTotal)}`);
+        });
+        lines.push(`Subtotal: ${formatNaira(total)}`);
+        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+        showToast('Opening WhatsApp order with your selected Niyal palms...');
+      });
+
+      // Testimonials slider
+      let testimonialIdx = 0;
+      const slides = Array.from(document.querySelectorAll('.testimonial-slide'));
+      const dots = Array.from(document.querySelectorAll('.dot-btn'));
+
+      const showTestimonial = (idx) => {
+        const len = slides.length;
+        testimonialIdx = ((idx % len) + len) % len;
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('is-active', i === testimonialIdx);
+        });
+        dots.forEach((dot, i) => {
+          const active = i === testimonialIdx;
+          dot.classList.toggle('is-active', active);
+          dot.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      };
+
+      document.getElementById('testimonial-prev')?.addEventListener('click', () => {
+        showTestimonial(testimonialIdx - 1);
+      });
+
+      document.getElementById('testimonial-next')?.addEventListener('click', () => {
+        showTestimonial(testimonialIdx + 1);
+      });
+
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => showTestimonial(i));
+      });
+
+      // Newsletter
+      const newsletterForm = document.getElementById('newsletter-form');
+      const newsletterEmail = document.getElementById('newsletter-email');
+      const newsletterFeedback = document.getElementById('newsletter-feedback');
+
+      newsletterForm?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = newsletterEmail?.value?.trim() || '';
+        if (!email || !email.includes('@')) {
+          if (newsletterFeedback) {
+            newsletterFeedback.textContent = 'Please enter a valid email address.';
+          }
+          return;
+        }
+        if (newsletterFeedback) {
+          newsletterFeedback.textContent = `Welcome to the Niyal Collective — monthly drops will be sent to ${email}.`;
+        }
+        newsletterForm.reset();
+        showToast('Subscribed to Niyal Collective monthly offers!');
+      });
+    });
+  </script>
+</BaseLayout>

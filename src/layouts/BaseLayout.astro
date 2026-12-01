@@ -1,0 +1,28 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Niyal Footwear — Handcrafted Leather Palms & Slides',
+  description = 'Discover handcrafted leather palm sandals, woven slides, and luxury everyday footwear by Niyal Footwear.',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/images/niyal-emblem-dark.png" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <slot />
+    <div id="niyal-toast" class="niyal-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

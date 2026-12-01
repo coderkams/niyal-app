@@ -1,0 +1,818 @@
+---
+import { featuredShoes, formatNaira, getProductWhatsAppUrl, DISPLAY_PHONE } from '../data/catalog';
+
+const defaultActiveIndex = 0;
+const defaultShoe = featuredShoes[defaultActiveIndex];
+---
+
+<section class="featured-wrapper" id="featured">
+  <!-- Section Header Strip -->
+  <div class="featured-header-bar">
+    <div class="container featured-header-inner">
+      <h2 class="featured-heading">PRODUCT CATALOG</h2>
+
+      <div class="filter-wrap">
+        <label for="category-filter" class="sr-only">Filter silhouettes</label>
+        <select id="category-filter" class="see-all-select" aria-label="Filter collection">
+          <option value="all">view all ({featuredShoes.length})</option>
+          <option value="Signature">Signature</option>
+          <option value="Slides">Slides</option>
+          <option value="Luxury">Luxury</option>
+          <option value="Sandals">Sandals</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dark Sculpted Wavy Stage (Zero White Card Strip) -->
+  <div class="featured-stage">
+    <svg
+      class="wave-backdrop"
+      viewBox="0 0 1440 760"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="stageGlow" cx="50%" cy="32%" r="65%">
+          <stop offset="0%" stop-color="#222222" />
+          <stop offset="100%" stop-color="#0b0b0b" />
+        </radialGradient>
+      </defs>
+      <rect width="1440" height="760" fill="url(#stageGlow)" />
+      <g fill="none" stroke="rgba(255,255,255,0.035)" stroke-width="26">
+        <ellipse cx="720" cy="-120" rx="520" ry="310" />
+        <ellipse cx="720" cy="-120" rx="680" ry="410" />
+        <ellipse cx="720" cy="-120" rx="840" ry="510" />
+        <ellipse cx="720" cy="-120" rx="1000" ry="610" />
+        <ellipse cx="720" cy="-120" rx="1160" ry="710" />
+        <ellipse cx="720" cy="-120" rx="1320" ry="810" />
+      </g>
+    </svg>
+
+    <div class="container stage-content">
+      <!-- Sliding Dark Catalog Cards -->
+      <div class="carousel-shell">
+        <button
+          type="button"
+          class="carousel-arrow carousel-arrow--prev"
+          id="carousel-prev"
+          aria-label="Previous palm"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+
+        <div class="carousel-viewport" id="carousel-viewport">
+          <div class="carousel-track" id="carousel-track" role="listbox" aria-label="Product catalog">
+            {
+              featuredShoes.map((shoe, idx) => (
+                <article
+                  class={`carousel-card ${idx === defaultActiveIndex ? 'is-active' : ''}`}
+                  data-index={idx}
+                  data-id={shoe.id}
+                  data-category={shoe.category}
+                  role="option"
+                  aria-selected={idx === defaultActiveIndex ? 'true' : 'false'}
+                  tabindex="0"
+                >
+                  <div class="card-top-row">
+                    <span class="card-discount-pill">{shoe.discountBadge}</span>
+                    <button
+                      type="button"
+                      class="quick-add-btn"
+                      data-add-id={shoe.id}
+                      aria-label={`Add ${shoe.name} to bag`}
+                      title={`Add ${shoe.name} to bag`}
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  <div class="card-thumb-wrap">
+                    <img
+                      src={shoe.cutoutImage}
+                      alt={`${shoe.name} — ${shoe.subtitle}`}
+                      class="card-thumb"
+                      loading="eager"
+                    />
+                  </div>
+
+                  <div class="card-meta">
+                    <span class="card-category">{shoe.category}</span>
+                    <h3 class="card-label">{shoe.name}</h3>
+                    <p class="card-subtitle">{shoe.subtitle}</p>
+                    <div class="card-price-row">
+                      <span class="card-price">{formatNaira(shoe.price)}</span>
+                      <span class="card-old-price">{formatNaira(shoe.originalPrice)}</span>
+                    </div>
+                    <a
+                      href={getProductWhatsAppUrl(shoe)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="card-wa-btn"
+                    >
+                      WhatsApp Order
+                    </a>
+                  </div>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="carousel-arrow carousel-arrow--next"
+          id="carousel-next"
+          aria-label="Next palm"
+        >
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="carousel-dots" role="tablist" aria-label="Slide to palm">
+        {
+          featuredShoes.map((shoe, idx) => (
+            <button
+              type="button"
+              class={`carousel-dot ${idx === defaultActiveIndex ? 'is-active' : ''}`}
+              data-slide-dot={idx}
+              aria-label={`Show ${shoe.name}`}
+              aria-selected={idx === defaultActiveIndex ? 'true' : 'false'}
+            />
+          ))
+        }
+      </div>
+
+      <!-- Lower Spotlight Showcase -->
+      <div class="spotlight-grid" id="spotlight-panel">
+        <div class="spotlight-visual">
+          <div class="spotlight-shoe-wrap">
+            <span class="discount-badge" id="spotlight-discount">
+              {defaultShoe.discountBadge}
+            </span>
+            <img
+              src={defaultShoe.cutoutImage}
+              alt={`${defaultShoe.name} spotlight`}
+              id="spotlight-image"
+              class="spotlight-shoe"
+            />
+            <div class="spotlight-shadow" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="spotlight-details">
+          <h3 class="spotlight-name" id="spotlight-name">{defaultShoe.name}</h3>
+          <p class="spotlight-subtitle" id="spotlight-subtitle">{defaultShoe.subtitle}</p>
+          <p class="spotlight-desc" id="spotlight-desc">{defaultShoe.description}</p>
+
+          <div class="spotlight-pricing">
+            <span class="price-old" id="spotlight-old-price">
+              {formatNaira(defaultShoe.originalPrice)}
+            </span>
+            <span class="price-current" id="spotlight-price">
+              {formatNaira(defaultShoe.price)}
+            </span>
+          </div>
+
+          <div class="spotlight-actions">
+            <a
+              href={getProductWhatsAppUrl(defaultShoe)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="whatsapp-order-btn"
+              id="spotlight-whatsapp-btn"
+            >
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1.01-.33-1.74-.65-3.06-1.32-5.06-4.41-5.21-4.61-.15-.2-1.24-1.65-1.24-3.15s.79-2.24 1.07-2.55c.28-.31.61-.39.81-.39h.58c.19 0 .44-.07.69.52.25.6.86 2.09.94 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.31-.13.61.18.31.79 1.3 1.7 2.11 1.17 1.04 2.16 1.36 2.47 1.52.31.15.49.13.67-.08.18-.2.77-.9.98-1.21.2-.31.41-.26.69-.15.28.1 1.78.84 2.09.99.31.15.51.23.59.36.07.13.07.75-.18 1.45z" />
+              </svg>
+              ORDER ON WHATSAPP • {DISPLAY_PHONE}
+            </a>
+
+            <button
+              type="button"
+              class="buy-now-btn"
+              id="spotlight-buy-btn"
+              data-shoe-id={defaultShoe.id}
+            >
+              ADD TO BAG
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  .featured-header-bar {
+    background: #ffffff;
+    color: var(--text-dark);
+    padding: 22px 0;
+  }
+
+  .featured-header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .featured-heading {
+    font-size: 1.75rem;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+    color: #151515;
+  }
+
+  .see-all-select {
+    appearance: none;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 6px 26px 6px 10px;
+    font-size: 0.96rem;
+    font-weight: 500;
+    color: #666666;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    transition: border-color 0.16s ease, color 0.16s ease;
+  }
+
+  .see-all-select:hover,
+  .see-all-select:focus {
+    outline: none;
+    color: #151515;
+    border-color: #dddddd;
+  }
+
+  .featured-stage {
+    position: relative;
+    background: #0f0f0f;
+    color: #ffffff;
+    padding: 58px 0 38px;
+  }
+
+  .wave-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .stage-content {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Sliding Dark Catalog Strip (no white bar background) */
+  .carousel-shell {
+    position: relative;
+    max-width: 1060px;
+    margin: 0 auto 24px;
+    padding: 0 34px;
+  }
+
+  .carousel-viewport {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    padding: 20px 6px 24px;
+    margin: -20px -6px -24px;
+  }
+
+  .carousel-track {
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+    transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .carousel-card {
+    position: relative;
+    flex: 0 0 calc((100% - 48px) / 3);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    padding: 18px 18px 20px;
+    border-radius: 16px;
+    background: linear-gradient(165deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
+    transition:
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.24s ease,
+      background 0.24s ease,
+      opacity 0.22s ease;
+    outline: none;
+  }
+
+  .carousel-card.is-dimmed {
+    opacity: 0.28;
+  }
+
+  .carousel-card:hover:not(.is-active) {
+    transform: translateY(-6px);
+    border-color: rgba(245, 147, 30, 0.45);
+  }
+
+  .carousel-card.is-active {
+    transform: translateY(-8px);
+    border-color: var(--accent-amber-bright);
+    background: linear-gradient(165deg, rgba(245, 147, 30, 0.12) 0%, rgba(255, 255, 255, 0.03) 100%);
+    box-shadow: 0 24px 44px rgba(0, 0, 0, 0.55);
+  }
+
+  .card-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .card-discount-pill {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #ffffff;
+    background: var(--accent-crimson);
+    padding: 4px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+
+  .quick-add-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+  }
+
+  .quick-add-btn:hover {
+    background: var(--accent-amber);
+    border-color: var(--accent-amber);
+    transform: scale(1.08);
+  }
+
+  .card-thumb-wrap {
+    width: 100%;
+    height: 184px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 6px 0 12px;
+  }
+
+  .card-thumb {
+    max-width: 92%;
+    max-height: 176px;
+    width: auto;
+    height: auto;
+    border-radius: 10px;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.55));
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+    will-change: transform;
+  }
+
+  .carousel-card:hover:not(.is-active) .card-thumb {
+    transform: translateY(-4px) scale(1.06) rotate(-1.5deg);
+  }
+
+  .carousel-card.is-active .card-thumb {
+    animation: thumbFloat 3.6s ease-in-out infinite;
+  }
+
+  @keyframes thumbFloat {
+    0%,
+    100% {
+      transform: translateY(0) scale(1.02);
+    }
+    50% {
+      transform: translateY(-7px) scale(1.04);
+    }
+  }
+
+  .card-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: left;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 12px;
+  }
+
+  .card-category {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-amber-bright);
+  }
+
+  .card-label {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    line-height: 1.25;
+  }
+
+  .card-subtitle {
+    font-size: 0.76rem;
+    color: #a4a4a4;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+
+  .card-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .card-price {
+    font-size: 1.18rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .card-old-price {
+    font-size: 0.86rem;
+    color: #828282;
+    text-decoration: line-through;
+  }
+
+  .card-wa-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: #1fa855;
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background-color 0.18s ease, transform 0.16s ease;
+  }
+
+  .card-wa-btn:hover {
+    background: #198c46;
+    transform: translateY(-1px);
+  }
+
+  .carousel-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: #1b1b1b;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+    z-index: 20;
+    transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .carousel-arrow--prev {
+    left: -14px;
+  }
+
+  .carousel-arrow--next {
+    right: -14px;
+  }
+
+  .carousel-arrow:hover {
+    background: var(--accent-amber);
+    border-color: var(--accent-amber);
+    transform: translateY(-50%) scale(1.06);
+  }
+
+  .carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 44px;
+  }
+
+  .carousel-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    border: none;
+    background: rgba(255, 255, 255, 0.24);
+    cursor: pointer;
+    padding: 0;
+    transition: width 0.25s ease, background-color 0.25s ease;
+  }
+
+  .carousel-dot.is-active {
+    width: 26px;
+    background: var(--accent-amber-bright);
+  }
+
+  /* Lower Spotlight */
+  .spotlight-grid {
+    max-width: 920px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 44px;
+  }
+
+  .spotlight-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .spotlight-shoe-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    margin-bottom: -78px;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .spotlight-shoe {
+    width: 100%;
+    max-height: 330px;
+    border-radius: 14px;
+    object-fit: contain;
+    filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.58));
+    transition: opacity 0.24s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: spotlightFloat 4.2s ease-in-out infinite;
+    will-change: transform, opacity;
+  }
+
+  .spotlight-shoe.is-swapping {
+    opacity: 0;
+    animation: none;
+    transform: translateY(14px) scale(0.92);
+  }
+
+  .spotlight-shadow {
+    width: 78%;
+    height: 18px;
+    margin-top: 4px;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 72%);
+    border-radius: 50%;
+    animation: shadowPulse 4.2s ease-in-out infinite;
+  }
+
+  .discount-badge {
+    position: absolute;
+    top: 4px;
+    right: 24px;
+    z-index: 20;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--accent-crimson);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(239, 35, 26, 0.45);
+    animation: badgeFloat 4.2s ease-in-out infinite;
+  }
+
+  .discount-badge.is-popping {
+    animation: badgePop 0.36s cubic-bezier(0.22, 1, 0.36, 1), badgeFloat 4.2s ease-in-out 0.36s infinite;
+  }
+
+  @keyframes spotlightFloat {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-11px);
+    }
+  }
+
+  @keyframes shadowPulse {
+    0%,
+    100% {
+      transform: scaleX(1);
+      opacity: 0.95;
+    }
+    50% {
+      transform: scaleX(0.88);
+      opacity: 0.65;
+    }
+  }
+
+  @keyframes badgeFloat {
+    0%,
+    100% {
+      transform: translateY(0) scale(1);
+    }
+    50% {
+      transform: translateY(-9px) scale(1.03);
+    }
+  }
+
+  @keyframes badgePop {
+    0% {
+      transform: scale(0.75);
+    }
+    60% {
+      transform: scale(1.14);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carousel-card.is-active .card-thumb,
+    .spotlight-shoe,
+    .spotlight-shadow,
+    .discount-badge {
+      animation: none;
+    }
+  }
+
+  .spotlight-details {
+    padding-bottom: 24px;
+  }
+
+  .spotlight-name {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    margin-bottom: 6px;
+  }
+
+  .spotlight-subtitle {
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #d4d4d4;
+    margin-bottom: 14px;
+  }
+
+  .spotlight-desc {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: #a8a8a8;
+    margin-bottom: 20px;
+    max-width: 400px;
+  }
+
+  .spotlight-pricing {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .price-old {
+    font-size: 1.08rem;
+    color: #8f8f8f;
+    text-decoration: line-through;
+  }
+
+  .price-current {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #ffffff;
+  }
+
+  .spotlight-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .whatsapp-order-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: #1fa855;
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 14px 24px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    box-shadow: 0 10px 24px rgba(31, 168, 85, 0.32);
+    transition: background-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .whatsapp-order-btn:hover {
+    background: #198c46;
+    transform: translateY(-2px);
+  }
+
+  .buy-now-btn {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 6px;
+    padding: 14px 22px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .buy-now-btn:hover {
+    background: var(--accent-amber);
+    border-color: var(--accent-amber);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 900px) {
+    .carousel-shell {
+      padding: 0 24px;
+    }
+
+    .carousel-card {
+      flex: 0 0 calc((100% - 24px) / 2);
+    }
+
+    .spotlight-grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+      gap: 28px;
+    }
+
+    .spotlight-shoe-wrap {
+      margin-bottom: 0;
+      max-width: 340px;
+    }
+
+    .spotlight-desc {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .spotlight-pricing,
+    .spotlight-actions {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .carousel-card {
+      flex: 0 0 100%;
+    }
+    .carousel-arrow--prev {
+      left: -8px;
+    }
+    .carousel-arrow--next {
+      right: -8px;
+    }
+  }
+</style>

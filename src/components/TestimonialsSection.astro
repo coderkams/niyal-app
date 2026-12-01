@@ -1,0 +1,192 @@
+---
+import { testimonials } from '../data/catalog';
+---
+
+<section class="testimonials-section" aria-label="Customer testimonials">
+  <div class="container testimonials-inner">
+    <h2 class="testimonials-heading">TRUSTED BY OUR PATRONS</h2>
+
+    <div class="testimonial-slider">
+      <button
+        type="button"
+        class="testimonial-nav testimonial-nav--prev"
+        id="testimonial-prev"
+        aria-label="Previous testimonial"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+
+      <div class="testimonial-viewport">
+        {
+          testimonials.map((item, idx) => (
+            <blockquote
+              class={`testimonial-slide ${idx === 0 ? 'is-active' : ''}`}
+              data-testimonial-index={idx}
+            >
+              <p class="testimonial-quote">{item.quote}</p>
+              <footer class="testimonial-author">
+                ~ {item.author} <span class="testimonial-city">({item.role})</span>
+              </footer>
+            </blockquote>
+          ))
+        }
+      </div>
+
+      <button
+        type="button"
+        class="testimonial-nav testimonial-nav--next"
+        id="testimonial-next"
+        aria-label="Next testimonial"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="9 18 15 12 9 6" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="testimonial-dots" role="tablist" aria-label="Choose testimonial">
+      {
+        testimonials.map((_, idx) => (
+          <button
+            type="button"
+            class={`dot-btn ${idx === 0 ? 'is-active' : ''}`}
+            data-dot-index={idx}
+            aria-label={`Show testimonial ${idx + 1}`}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonials-section {
+    background: #ffffff;
+    color: var(--text-dark);
+    padding: 110px 0 68px;
+  }
+
+  .testimonials-inner {
+    max-width: 780px;
+    text-align: center;
+  }
+
+  .testimonials-heading {
+    font-size: 1.65rem;
+    font-weight: 900;
+    letter-spacing: 0.03em;
+    color: #161616;
+    margin-bottom: 30px;
+  }
+
+  .testimonial-slider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .testimonial-viewport {
+    position: relative;
+    flex: 1;
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .testimonial-slide {
+    display: none;
+    max-width: 580px;
+    margin: 0 auto;
+    animation: fadeSlide 0.28s ease;
+  }
+
+  .testimonial-slide.is-active {
+    display: block;
+  }
+
+  @keyframes fadeSlide {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .testimonial-quote {
+    font-size: 1.08rem;
+    line-height: 1.72;
+    color: #555555;
+    margin-bottom: 20px;
+  }
+
+  .testimonial-author {
+    font-size: 0.96rem;
+    font-style: italic;
+    font-weight: 600;
+    color: #555555;
+    text-align: right;
+  }
+
+  .testimonial-city {
+    font-style: normal;
+    font-weight: 400;
+    color: #888888;
+  }
+
+  .testimonial-nav {
+    background: none;
+    border: none;
+    color: #222222;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
+  }
+
+  .testimonial-nav:hover {
+    background: #f2f2f2;
+    color: var(--accent-amber);
+    transform: scale(1.08);
+  }
+
+  .testimonial-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .dot-btn {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: #d8d8d8;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .dot-btn.is-active {
+    background: var(--accent-amber);
+    transform: scale(1.25);
+  }
+
+  @media (max-width: 860px) {
+    .testimonials-section {
+      padding-top: 64px;
+    }
+  }
+</style>
