@@ -149,7 +149,7 @@ import { featuredShoes, WHATSAPP_NUMBER } from '../data/catalog';
 
       cards.forEach((card, idx) => {
         card.addEventListener('click', (e) => {
-          if (e.target.closest('.quick-add-btn') || e.target.closest('.card-wa-btn')) return;
+          if (e.target.closest('.card-wa-btn')) return;
           selectShoe(idx);
         });
         card.addEventListener('keydown', (e) => {
@@ -251,14 +251,6 @@ import { featuredShoes, WHATSAPP_NUMBER } from '../data/catalog';
         showToast(`${shoe.name} added to your Niyal bag.`);
         if (openAfter) openDrawer();
       };
-
-      document.querySelectorAll('.quick-add-btn').forEach((btn) => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const id = btn.getAttribute('data-add-id');
-          if (id) addToCart(id, false);
-        });
-      });
 
       spotlightBuyBtn?.addEventListener('click', () => {
         const id = spotlightBuyBtn.dataset.shoeId;

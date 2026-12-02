@@ -78,15 +78,6 @@ const defaultShoe = featuredShoes[defaultActiveIndex];
                 >
                   <div class="card-top-row">
                     <span class="card-discount-pill">{shoe.discountBadge}</span>
-                    <button
-                      type="button"
-                      class="quick-add-btn"
-                      data-add-id={shoe.id}
-                      aria-label={`Add ${shoe.name} to bag`}
-                      title={`Add ${shoe.name} to bag`}
-                    >
-                      +
-                    </button>
                   </div>
 
                   <div class="card-thumb-wrap">
@@ -285,9 +276,9 @@ const defaultShoe = featuredShoes[defaultActiveIndex];
   /* Sliding Dark Catalog Strip (no white bar background) */
   .carousel-shell {
     position: relative;
-    max-width: 1060px;
+    max-width: 1120px;
     margin: 0 auto 24px;
-    padding: 0 34px;
+    padding: 0 72px;
   }
 
   .carousel-viewport {
@@ -358,29 +349,6 @@ const defaultShoe = featuredShoes[defaultActiveIndex];
     padding: 4px 10px;
     border-radius: 999px;
     letter-spacing: 0.04em;
-  }
-
-  .quick-add-btn {
-    width: 30px;
-    height: 30px;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.08);
-    color: #ffffff;
-    font-size: 1.1rem;
-    font-weight: 700;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
-  }
-
-  .quick-add-btn:hover {
-    background: var(--accent-amber);
-    border-color: var(--accent-amber);
-    transform: scale(1.08);
   }
 
   .card-thumb-wrap {
@@ -514,11 +482,11 @@ const defaultShoe = featuredShoes[defaultActiveIndex];
   }
 
   .carousel-arrow--prev {
-    left: -14px;
+    left: 0;
   }
 
   .carousel-arrow--next {
-    right: -14px;
+    right: 0;
   }
 
   .carousel-arrow:hover {
@@ -775,7 +743,7 @@ const defaultShoe = featuredShoes[defaultActiveIndex];
 
   @media (max-width: 900px) {
     .carousel-shell {
-      padding: 0 24px;
+      padding: 0 60px;
     }
 
     .carousel-card {
@@ -805,14 +773,17 @@ const defaultShoe = featuredShoes[defaultActiveIndex];
   }
 
   @media (max-width: 560px) {
+    .carousel-shell {
+      padding: 0 54px;
+    }
     .carousel-card {
       flex: 0 0 100%;
     }
     .carousel-arrow--prev {
-      left: -8px;
+      left: 0;
     }
     .carousel-arrow--next {
-      right: -8px;
+      right: 0;
     }
   }
 </style>
